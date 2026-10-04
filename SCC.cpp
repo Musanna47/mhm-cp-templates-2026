@@ -34,7 +34,7 @@ void outln(Args... args) {
 }
 
 template<typename T>
-void vin(T &a, ll l, ll r) {
+void vin(T& a, ll l, ll r) {
     for (ll i = l; i <= r; i++)
         cin >> a[i];
 }
@@ -45,13 +45,14 @@ struct SCC {
     vector<vector<int>> OG, TG, comp;
     vector<int> compNum;
     vector<bool> vis;
+    vector<vector<int>> DAG;
 
     SCC(int n) : n(n), compCnt(0), OG(n + 1), TG(n + 1), comp(n + 1), compNum(n + 1), vis(n + 1) {}
 
-    void dfs(int u, vector<int> &cont, bool rev = false) {
-        auto &G = rev ? TG : OG;
+    void dfs(int u, vector<int>& cont, bool rev = false) {
+        auto& G = rev ? TG : OG;
         vis[u] = true;
-        for (auto &v: G[u]) {
+        for (auto& v : G[u]) {
             if (!vis[v]) { dfs(v, cont, rev); }
         }
         cont.emplace_back(u);
@@ -70,6 +71,21 @@ struct SCC {
                 compCnt++;
                 dfs(u, comp[compCnt], true);
             }
+        }
+    }
+
+    void buildDAG() {
+        DAG.assign(compCnt + 1, vector<int>());
+        for (int u = 1; u <= n; u++) {
+            for (auto& v : OG[u]) {
+                if (compNum[u] != compNum[v]) {
+                    DAG[compNum[u]].emplace_back(compNum[u]);
+                }
+            }
+        }
+        for (int i = 1; i <= compCnt; i++) {
+            sort(DAG[i].begin(), DAG[i].end());
+            DAG[i].erase(unique(DAG[i].begin(), DAG[i].end()), DAG[i].end());
         }
     }
 };
