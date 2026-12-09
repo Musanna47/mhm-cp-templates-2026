@@ -137,7 +137,7 @@ void upd(int u, int l, int r, int ql, int qr, ll x) {
     push(u, l, r);
     if (l > qr || r < ql) return;
     if (l >= ql && r <= qr) {
-        lazy[u] = x;
+        lazy[u] += x;
         push(u, l, r);
         return;
     }

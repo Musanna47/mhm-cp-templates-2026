@@ -118,10 +118,9 @@ int a[N], cnt[N], lq[N], rq[N], blk[N], ans[N], SQ[SZ];
 struct Query {
     int l, r, id;
     bool operator<(const Query& other) const {
-        int b1 = l / SZ;
-        int b2 = other.l / SZ;
+        int b1 = l / SZ, b2 = other.l / SZ;
         if (b1 != b2) return b1 < b2;
-        return (b1 & 1) ? (r < other.r) : (r > other.r); // Even/Odd optimization
+        return (b1 & 1) ? (r < other.r) : (r > other.r);
     }
 } queries[N];
 

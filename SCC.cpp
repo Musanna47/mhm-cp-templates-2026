@@ -79,7 +79,7 @@ struct SCC {
         for (int u = 1; u <= n; u++) {
             for (auto& v : OG[u]) {
                 if (compNum[u] != compNum[v]) {
-                    DAG[compNum[u]].emplace_back(compNum[u]);
+                    DAG[compNum[u]].emplace_back(compNum[v]);
                 }
             }
         }

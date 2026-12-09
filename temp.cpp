@@ -101,21 +101,22 @@ void makeUnique(T& a) {
     a.erase(unique(all(a)), a.end());
 }
 
-using bll = __int128;
+// using bll = __int128;
+// const double PI = 3.141592653589793;
+// const double EPS = 1e-12;
+
 const int MOD = 1e9 + 7;
 const int INF = 0x3f3f3f3f;
 const ll LL_INF = 0x3f3f3f3f3f3f3f3f;
-const double PI = 3.141592653589793;
-const double EPS = 1e-12;
 
-mt19937_64 rng(239);
+// mt19937_64 rng(239);
 // mt19937_64 rng(chrono::steady_clock::now().time_since_epoch().count());
 // const ll M = (1LL << 61) - 1; // Large Prime
 // const ll P = uniform_int_distribution<ll>(0, M - 1)(rng); // Random Number Less Than M
 
 void prec() {}
 
-void solve(int tc) {
+void solve() {
     int n;
     read(n);
     outln(n);
@@ -140,8 +141,7 @@ signed main() {
     int tc = 1;
     // cin >> tc;
     for (int i = 1; i <= tc; i++) {
-        // cout << "Case " << i << ":" << nl;
-        solve(i);
+        solve();
     }
 
     return 0;

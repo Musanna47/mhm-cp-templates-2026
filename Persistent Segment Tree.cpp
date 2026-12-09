@@ -125,44 +125,33 @@ Node* tree[N];
 void pull(Node* u) {
     u->sum = u->lc->sum + u->rc->sum;
 }
-
 void build(Node* u, int l, int r) {
-    if (l == r) {
-        u->sum = a[l];
-        return;
-    }
+    if (l == r) { u->sum = a[l]; return; }
     int mid = l + (r - l) / 2;
     build(u->lc = new Node, l, mid);
     build(u->rc = new Node, mid + 1, r);
     pull(u);
 }
-
 void build(int n) {
-    sz = n;
-    build(tree[1] = new Node, 1, sz);
+    sz = n; build(tree[1] = new Node, 1, sz);
 }
-
 void upd(Node* u, Node* v, int l, int r, int i, int x) {
-    if (l == r) {
-        v->sum = x;
-        return;
-    }
+    if (l == r) { v->sum = x; return; }
     v->lc = u->lc, v->rc = u->rc;
     int mid = l + (r - l) / 2;
     if (i <= mid) upd(u->lc, v->lc = new Node, l, mid, i, x);
     else upd(u->rc, v->rc = new Node, mid + 1, r, i, x);
     pull(v);
 }
-
-void upd(Node* u, Node* v, int i, int x) {
-    upd(u, v, 1, sz, i, x);
-}
-
 ll query(Node* u, int l, int r, int ql, int qr) {
     if (l > qr || r < ql) return 0;
     if (l >= ql && r <= qr) return u->sum;
     int mid = l + (r - l) / 2;
     return query(u->lc, l, mid, ql, qr) + query(u->rc, mid + 1, r, ql, qr);
+}
+
+void upd(Node* u, Node* v, int i, int x) {
+    upd(u, v, 1, sz, i, x);
 }
 
 ll query(Node* u, int ql, int qr) {
